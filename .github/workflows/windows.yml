@@ -24,7 +24,8 @@ jobs:
         shell: pwsh
         run: |
           $arguments = @(
-            '--preset', 'windows-vs2022'
+            '--preset', 'windows-vs2022',
+            '-DBUILD_TESTING=OFF'
           )
           if ($env:GITHUB_REF_TYPE -eq 'tag') {
             $arguments += "-DKIBO_RELEASE_VERSION=$env:GITHUB_REF_NAME"
