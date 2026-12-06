@@ -17,6 +17,8 @@ void Tick();
 bool Stop(std::string& error);
 bool Available(std::string_view key);
 std::string Reason(std::string_view key);
+// Game thread only; refreshes map state for the current collection target.
+bool CollectionTargetCleared();
 // Read on the Game thread; no managed calls, false before the first map scan.
 bool CollectionVisited(int world_id, int id) noexcept;
 bool MarkCollectionVisited(int world_id, int id) noexcept;
